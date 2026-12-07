@@ -1,50 +1,285 @@
-body{margin:0}
-.t-dark{--bg:#0E1217;--bga:rgba(14,18,23,0.88);--surface:#141A21;--card:#192028;--line:#26303B;--line2:#36424F;--ink:#FAF3E0;--body:#C3C9D0;--muted:#99A3AE;--accent:#A9B9CA;--tint:#1B232C;--shadow:0 16px 40px rgba(0,0,0,0.35)}
-.t-light{--bg:#FAF6EC;--bga:rgba(250,246,236,0.9);--surface:#F2ECDD;--card:#FDFBF5;--line:#E3DCCB;--line2:#CFC6B2;--ink:#1A2027;--body:#3E4853;--muted:#55606B;--accent:#4F5D6C;--tint:#E6E7E3;--shadow:0 16px 40px rgba(26,32,39,0.10)}
-
-html{scroll-behavior:smooth}
-a{color:var(--accent)}a:hover{color:var(--ink)}
-.theme-btn:hover{border-color:var(--accent)}
-summary{cursor:pointer;list-style:none}
-summary::-webkit-details-marker{display:none}
-details[open] .chev{transform:rotate(180deg)}
-.chev{transition:transform .2s ease}
-html{interpolate-size:allow-keywords}
-.drawer::details-content{block-size:0;overflow:hidden;transition:block-size .45s cubic-bezier(.2,.7,.2,1),content-visibility .45s allow-discrete}
-.drawer[open]::details-content{block-size:auto}
-.drawer .plus{transition:transform .35s cubic-bezier(.2,.7,.2,1),background-color .25s ease}
-.drawer[open] .plus{transform:rotate(45deg)}
-.drawer summary:hover .tag{opacity:1}
-@media (prefers-reduced-motion: no-preference){
-.drawer[open] .dbody{animation:rise .5s cubic-bezier(.2,.7,.2,1) both}
-.drawer[open] .chip{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
-.drawer[open] .chip:nth-child(2){animation-delay:.05s}.drawer[open] .chip:nth-child(3){animation-delay:.1s}
-.drawer[open] .chip:nth-child(4){animation-delay:.15s}.drawer[open] .chip:nth-child(5){animation-delay:.2s}
-.drawer[open] .chip:nth-child(6){animation-delay:.25s}.drawer[open] .chip:nth-child(7){animation-delay:.3s}
-}
-@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion: no-preference){
-.intro{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
-.d1{animation-delay:.08s}.d2{animation-delay:.18s}.d3{animation-delay:.28s}.d4{animation-delay:.4s}
-@supports (animation-timeline: view()){
-.reveal{animation:rise linear both;animation-timeline:view();animation-range:entry 0% cover 22%}
-}
+/* Hallmark · theme: slate-linen · genre: editorial
+ * Every colour and font below is a named token. Change a colour here, and it changes everywhere.
+ */
+html,
+.t-dark {
+    --color-bg: #0E1217;
+    --color-glass: rgba(14, 18, 23, 0.88);
+    --color-surface: #141A21;
+    --color-card: #192028;
+    --color-line: #26303B;
+    --color-line-strong: #36424F;
+    --color-ink: #FAF3E0;
+    --color-body: #C3C9D0;
+    --color-muted: #99A3AE;
+    --color-accent: #A9B9CA;
+    --color-tint: #1B232C;
+    --shadow-soft: 0 16px 40px rgba(0, 0, 0, 0.35);
+    --color-on-accent: #0E1217;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: Geist, system-ui, sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, Menlo, monospace
 }
 
-.icon-moon{display:none}
-.t-light .icon-sun{display:none}
-.t-light .icon-moon{display:inline-flex}
-.icon-sun,.icon-moon{align-items:center;justify-content:center}
-.t-dark .icon-sun{display:inline-flex}
-
-.skip-link{position:absolute;left:-9999px;top:8px;z-index:100;padding:10px 16px;border-radius:8px;background:var(--accent);color:var(--bg)}
-.skip-link:focus{left:16px}
-.skip-link{--accent:#A9B9CA;--bg:#0E1217}
-
-@media (max-width: 640px){
-  :root{--dpad:0px}
-  .dbody{--dpad:0px}
+.t-light {
+    --color-bg: #FAF6EC;
+    --color-glass: rgba(250, 246, 236, 0.9);
+    --color-surface: #F2ECDD;
+    --color-card: #FDFBF5;
+    --color-line: #E3DCCB;
+    --color-line-strong: #CFC6B2;
+    --color-ink: #1A2027;
+    --color-body: #3E4853;
+    --color-muted: #55606B;
+    --color-accent: #4F5D6C;
+    --color-tint: #E6E7E3;
+    --shadow-soft: 0 16px 40px rgba(26, 32, 39, 0.10);
+    --color-on-accent: #FAF6EC;
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-body: Geist, system-ui, sans-serif;
+    --font-mono: 'Geist Mono', ui-monospace, Menlo, monospace
 }
-@media (max-width: 640px){
-  .site-header{position:static !important}
+
+html,
+body {
+    overflow-x: clip
+}
+
+body {
+    margin: 0
+}
+
+html {
+    scroll-behavior: smooth;
+    interpolate-size: allow-keywords
+}
+
+a {
+    color: var(--color-accent)
+}
+
+a:hover {
+    color: var(--color-ink)
+}
+
+.display {
+    overflow-wrap: anywhere;
+    min-width: 0
+}
+
+.nowrap {
+    white-space: nowrap
+}
+
+.theme-btn:hover,
+.tab:hover {
+    border-color: var(--color-accent)
+}
+
+input,
+select,
+textarea {
+    font: inherit
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px
+}
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0
+}
+
+summary {
+    cursor: pointer;
+    list-style: none
+}
+
+summary::-webkit-details-marker {
+    display: none
+}
+
+details[open] .chev {
+    transform: rotate(180deg)
+}
+
+.chev {
+    transition: transform .2s ease
+}
+
+.drawer::details-content {
+    block-size: 0;
+    overflow: hidden;
+    transition: block-size .45s cubic-bezier(.2, .7, .2, 1), content-visibility .45s allow-discrete
+}
+
+.drawer[open]::details-content {
+    block-size: auto
+}
+
+.drawer .plus {
+    transition: transform .35s cubic-bezier(.2, .7, .2, 1)
+}
+
+.drawer[open] .plus {
+    transform: rotate(45deg)
+}
+
+@keyframes rise {
+    from {
+        opacity: 0;
+        transform: translateY(24px)
+    }
+
+    to {
+        opacity: 1;
+        transform: none
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .intro {
+        animation: rise .8s cubic-bezier(.2, .7, .2, 1) both
+    }
+
+    .d1 {
+        animation-delay: .08s
+    }
+
+    .d2 {
+        animation-delay: .18s
+    }
+
+    .d3 {
+        animation-delay: .28s
+    }
+
+    .d4 {
+        animation-delay: .4s
+    }
+
+    .drawer[open] .dbody {
+        animation: rise .5s cubic-bezier(.2, .7, .2, 1) both
+    }
+
+    .drawer[open] .chip {
+        animation: rise .45s cubic-bezier(.2, .7, .2, 1) both
+    }
+
+    .drawer[open] .chip:nth-child(2) {
+        animation-delay: .05s
+    }
+
+    .drawer[open] .chip:nth-child(3) {
+        animation-delay: .1s
+    }
+
+    .drawer[open] .chip:nth-child(4) {
+        animation-delay: .15s
+    }
+
+    .drawer[open] .chip:nth-child(5) {
+        animation-delay: .2s
+    }
+
+    .drawer[open] .chip:nth-child(6) {
+        animation-delay: .25s
+    }
+
+    .drawer[open] .chip:nth-child(7) {
+        animation-delay: .3s
+    }
+
+    @supports (animation-timeline: view()) {
+        .reveal {
+            animation: rise linear both;
+            animation-timeline: view();
+            animation-range: entry 0% cover 20%
+        }
+    }
+}
+
+@media (max-width: 640px) {
+    .site-header {
+        position: static !important
+    }
+
+    .dbody {
+        padding-left: 0 !important
+    }
+
+    .drawer summary {
+        grid-template-columns: minmax(0, 1fr) auto !important
+    }
+
+    .drawer .dicon {
+        display: none !important
+    }
+}
+
+/* Light / dark toggle icons */
+.icon-sun,
+.icon-moon {
+    display: none;
+    align-items: center;
+    justify-content: center
+}
+
+.t-dark .icon-sun {
+    display: inline-flex
+}
+
+.t-light .icon-moon {
+    display: inline-flex
+}
+
+/* Work page filters */
+.tab {
+    min-height: 44px;
+    padding: 0 18px;
+    border-radius: 999px;
+    font: inherit;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    background: transparent;
+    color: var(--color-body);
+    border: 1px solid var(--color-line-strong)
+}
+
+.tab[aria-pressed="true"] {
+    background: var(--color-accent);
+    color: var(--color-on-accent);
+    border-color: var(--color-accent)
+}
+
+.filter-item[hidden] {
+    display: none
+}
+
+/* Skip link (keyboard users) */
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    z-index: 100;
+    padding: 10px 16px;
+    border-radius: 8px;
+    background: var(--color-accent);
+    color: var(--color-on-accent)
+}
+
+.skip-link:focus {
+    left: 16px
 }

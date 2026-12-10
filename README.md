@@ -1,5 +1,7 @@
 # Swabira Mayanja — Portfolio
 
+**Live app:** [swabira-mayanja.vercel.app](https://swabira-mayanja.vercel.app/)
+
 Plain HTML, CSS and JavaScript. No build step. Vercel serves it as is.
 
 ## Files
